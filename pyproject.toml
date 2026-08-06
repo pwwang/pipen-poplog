@@ -1,38 +1,42 @@
-[tool.poetry]
+[project]
 name = "pipen-poplog"
 version = "1.1.6"
 description = "Populate logs from jobs to running log of the pipeline"
-authors = ["pwwang <pwwang@pwwang.com>"]
+authors = [{name = "pwwang", email = "pwwang@pwwang.com"}]
 license = "MIT"
 readme = "README.md"
+requires-python = ">=3.9,<4.0"
+dependencies = [
+    "pipen>=1.1",
+]
+
+[project.urls]
 homepage = "https://github.com/pwwang/pipen-poplog"
 repository = "https://github.com/pwwang/pipen-poplog"
 
-[tool.poetry.dependencies]
-python = "^3.9"
-pipen = {version = "1.1.*", allow-prereleases = true}
+[project.entry-points.pipen]
+poplog = "pipen_poplog:poplog_plugin"
 
-[tool.poetry.build]
-generate-setup-file = true
-
-[tool.poetry.group.examples.dependencies]
-cloudsh = {version = "^0.3.5", extras = ["gcs"]}
-python-dotenv = "^1"
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.4.1"
-pytest-cov = "^6.2.1"
-pytest-asyncio = "^1"
-mypy = "^1.17.1"
-flake8 = "^7.3.0"
-backports-asyncio-runner = {version = "^1.1.0", python = "<3.11"}
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1,<9",
+    "pytest-cov>=6.2.1,<7",
+    "pytest-asyncio>=1,<2",
+    "mypy>=1.17.1,<2",
+    "flake8>=7.3.0,<8",
+    "backports-asyncio-runner>=1.1.0,<2; python_version < '3.11'",
+]
+examples = [
+    "cloudsh[gcs]>=0.3.5,<0.4",
+    "python-dotenv>=1,<2",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.poetry.plugins.pipen]
-poplog = "pipen_poplog:poplog_plugin"
+[tool.hatch.build.targets.wheel]
+py-modules = ["pipen_poplog"]
 
 [tool.mypy]
 ignore_missing_imports = true
