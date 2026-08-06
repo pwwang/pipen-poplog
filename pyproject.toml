@@ -58,3 +58,6 @@ filterwarnings = [
 console_output_style = "progress"
 junit_family = "xunit1"
 asyncio_mode = "auto"
+
+[tool.uv]
+prerelease = "allow"
