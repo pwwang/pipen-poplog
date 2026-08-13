@@ -1,6 +1,10 @@
-# pipen-poplog
-
-Populate logs from jobs to running log of the pipeline for [pipen][1].
+<p align="center">
+  <img src="logo.png" width="200" />
+</p>
+<p align="center">
+Populate logs from jobs to running log of the pipeline for <a href="https://github.com/pwwang/pipen">pipen</a>.
+</p>
+<hr />
 
 ## Installation
 
