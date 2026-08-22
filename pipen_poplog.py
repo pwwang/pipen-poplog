@@ -260,7 +260,7 @@ class PipenPoplogPlugin(metaclass=Singleton):
             # and assume it might be remote if it's under common mount points
             return path.startswith("/mnt") or path.startswith("/mount")
 
-    def _flush_hanlders(self, flush_interval: float) -> None:
+    def _flush_handlers(self, flush_interval: float) -> None:
         """We need to flush the handlers if they are file handlers from a mounted
         remote filesystem to ensure data is written promptly.
 
@@ -311,7 +311,7 @@ class PipenPoplogPlugin(metaclass=Singleton):
             msg = match.group("message").rstrip()
             msg = msg.replace("%", "%%")
             job.log(level, msg, limit_indicator=False, logger=logger)
-            self._flush_hanlders(poplog_flush_interval)
+            self._flush_handlers(poplog_flush_interval)
 
             # count only when level is larger than poplog_loglevel
             levelno = logging._nameToLevel.get(level.upper(), 0)
@@ -435,7 +435,7 @@ class PipenPoplogPlugin(metaclass=Singleton):
                 populator.increment_counter()
 
         # flush all handlers
-        self._flush_hanlders(poplog_flush_interval)
+        self._flush_handlers(poplog_flush_interval)
 
     @plugin.impl
     async def on_job_succeeded(self, job: Job):
