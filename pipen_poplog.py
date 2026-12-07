@@ -125,7 +125,7 @@ class LogsPopulator:
             self._max_hit = True
             return [self.hit_message]
 
-        if not await self.logfile.a_exists():
+        if not self.logfile or not await self.logfile.a_exists():
             return []
 
         if not self.handler and not isinstance(self.logfile, CloudPath):
