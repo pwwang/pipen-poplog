@@ -1,0 +1,262 @@
+{
+ "repo": "pipen-poplog",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_none_logfile_populate_returns_empty",
+   "invariant": "Populating a LogsPopulator whose logfile is None returns [] without raising or mutating residue, counter, max_hit, or handler.",
+   "primary_fix": "c41fa3dcc0d1a6347fcc13ef66dc29e54b3a7c63",
+   "fix_commits": [
+    "c41fa3dcc0d1a6347fcc13ef66dc29e54b3a7c63"
+   ],
+   "pre_fix_commit": "1dc559e93c6521c2d7fc880802c4ee77ce628d77",
+   "demonstrated": "confirmed: FAILED at pre-fix 1dc559e93c"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_flush_handlers_exposes_named_flush_method",
+   "invariant": "PipenPoplogPlugin exposes the callable _flush_handlers method, flushes each registered handler stream once after the interval elapses, and does not re-flush inside the interval.",
+   "primary_fix": "a1129833cb68b3d12f57a05db80ed4d7b3d38999",
+   "fix_commits": [
+    "a1129833cb68b3d12f57a05db80ed4d7b3d38999"
+   ],
+   "pre_fix_commit": "a728a3fbffb77f7435bd95102bac8ec1536194a9",
+   "demonstrated": "confirmed: FAILED at pre-fix a728a3fbff"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_percent_escaping_in_logged_messages",
+   "invariant": "Polling, max-hit and residue logging escape every percent sign in log messages by doubling it, so literal message text survives logger percent-formatting.",
+   "primary_fix": "ba2ed59feaf197cbf396d943323d55d58d209c55",
+   "fix_commits": [
+    "ba2ed59feaf197cbf396d943323d55d58d209c55"
+   ],
+   "pre_fix_commit": "24f35b921f6a0747bc23253e9db67c2c6c3f35ba",
+   "demonstrated": "confirmed: FAILED at pre-fix 24f35b921f"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_cloudpath_refresh_reads_appended_content",
+   "invariant": "For a CloudPath logfile, repeated populate calls refresh cloud cache state and re-read from the tracked offset so appended complete lines are returned in order without duplication or loss.",
+   "primary_fix": "74fd7c9515119cef7c6062b2aee7a9fe532eb709",
+   "fix_commits": [
+    "74fd7c9515119cef7c6062b2aee7a9fe532eb709"
+   ],
+   "pre_fix_commit": "632b89efc47c1db584de97c1e8b0e91e15700393",
+   "demonstrated": "confirmed: ERRORED at pre-fix 632b89efc4"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_mounted_path_detection_uses_filesystem_type",
+   "invariant": "Mount detection classifies paths by the longest matching /proc/mounts entry and its filesystem type, so remote filesystems are flushed while local ext4/tmpfs paths under /mnt are not.",
+   "primary_fix": "06fcaf4728102044b8f0a3ad32fe4ea5effd9fec",
+   "fix_commits": [
+    "06fcaf4728102044b8f0a3ad32fe4ea5effd9fec"
+   ],
+   "pre_fix_commit": "38e21eb2fd82ba55f4c669af7e5d35713abce663",
+   "demonstrated": "confirmed: ERRORED at pre-fix 38e21eb2fd"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_polling_flushes_each_handler_stream_exactly_once",
+   "invariant": "A polling cycle flushes each registered handler stream exactly once per elapsed interval, without redundant duplicate flush calls.",
+   "primary_fix": "8eb7998cc8835a19e893b2897e60f0477cae901f",
+   "fix_commits": [
+    "8eb7998cc8835a19e893b2897e60f0477cae901f"
+   ],
+   "pre_fix_commit": "a8f440d1ea0228f701eb5995fa0000526b96f55b",
+   "demonstrated": "confirmed: ERRORED at pre-fix a8f440d1ea"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_clear_residues_uses_base_logger_effective_level",
+   "invariant": "Residue counting compares the message level against the underlying base logger effective level rather than the wrapper logger level, while still logging and clearing residue.",
+   "primary_fix": "4fb5718edf70ff0b94beff991c8e947f9c3598fb",
+   "fix_commits": [
+    "4fb5718edf70ff0b94beff991c8e947f9c3598fb"
+   ],
+   "pre_fix_commit": "42c3bd324481cf1d27b1fda00b7a14d4eda15972",
+   "demonstrated": "confirmed: ERRORED at pre-fix 42c3bd3244"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_terminal_job_event_clears_and_emits_residue",
+   "invariant": "Terminal job events emit any trailing newline-less residue as a parsed log message and clear it, silently discarding residue that does not match the poplog pattern.",
+   "primary_fix": "6b78cb5f85634aec9f318e9c22a86c57422a8cb6",
+   "fix_commits": [
+    "6b78cb5f85634aec9f318e9c22a86c57422a8cb6"
+   ],
+   "pre_fix_commit": "bef4ee0b96e57e3860dad72b8054667656930436",
+   "demonstrated": "confirmed: ERRORED at pre-fix bef4ee0b96"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_on_init_setdefault_preserves_supplied_options",
+   "invariant": "on_init preserves user-supplied plugin options via setdefault while filling only missing keys with defaults.",
+   "primary_fix": "89900e06d21130fe51bdaec5f568bd77b574e058",
+   "fix_commits": [
+    "89900e06d21130fe51bdaec5f568bd77b574e058"
+   ],
+   "pre_fix_commit": "caca491dade61bf54a8f3d46d91e16b1346e7623",
+   "demonstrated": "confirmed: ERRORED at pre-fix caca491dad"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_count_only_messages_at_or_above_effective_level",
+   "invariant": "Polling increments the populated-message counter only for pattern-matching lines whose level is at or above the effective log level, ignoring non-matching noise and lower-level messages.",
+   "primary_fix": "623bbb95f0f828f89416d29a2de5d9ae588f45c3",
+   "fix_commits": [
+    "623bbb95f0f828f89416d29a2de5d9ae588f45c3"
+   ],
+   "pre_fix_commit": "07b117e7919ac14c66b81a70c57111f837447afe",
+   "demonstrated": "confirmed: FAILED at pre-fix 07b117e791"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_failed_job_missing_logfile_does_not_raise",
+   "invariant": "A failed job whose log file does not yet exist is handled without raising FileNotFoundError and its residue is still cleared.",
+   "primary_fix": "cc3bd004fce8b118112ed3bb93f3405f9a3846ad",
+   "fix_commits": [
+    "cc3bd004fce8b118112ed3bb93f3405f9a3846ad"
+   ],
+   "pre_fix_commit": "8dc7d6ba4204ccc7c98c9bbbd91e422d306ec7e6",
+   "demonstrated": "confirmed: FAILED at pre-fix 8dc7d6ba42"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_poplog_max_emits_hit_message_once_and_stops",
+   "invariant": "Once the poplog_max counter threshold is reached, populate emits hit_message exactly once, sets max_hit, and returns [] thereafter; below max (or max=0) it returns all complete lines.",
+   "primary_fix": "371d9cd42c69977849cbb71b5f38d6d3c4cebd10",
+   "fix_commits": [
+    "371d9cd42c69977849cbb71b5f38d6d3c4cebd10"
+   ],
+   "pre_fix_commit": "6350b139442e34a52410b473acdc7b271c976f00",
+   "demonstrated": "confirmed: FAILED at pre-fix 6350b13944"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "c41fa3dcc0d1a6347fcc13ef66dc29e54b3a7c63",
+   "date": "2026-12-06",
+   "subject": "fix: handle case where logfile may be None in LogsPopulator",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_none_logfile_populate_returns_empty",
+   "reason": null
+  },
+  {
+   "sha": "a1129833cb68b3d12f57a05db80ed4d7b3d38999",
+   "date": "2026-08-21",
+   "subject": "fix: correct typo in flush_handlers method name",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_flush_handlers_exposes_named_flush_method",
+   "reason": null
+  },
+  {
+   "sha": "ba2ed59feaf197cbf396d943323d55d58d209c55",
+   "date": "2026-02-13",
+   "subject": "fix: escape percentage signs in log messages to prevent formatting issues",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_percent_escaping_in_logged_messages",
+   "reason": null
+  },
+  {
+   "sha": "c5179a2611007b1f6bf05a76f478e8a9302dfcba",
+   "date": "2026-01-01",
+   "subject": "style: add type hints for residue and content variables in LogsPopulator (fix mypy)",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "74fd7c9515119cef7c6062b2aee7a9fe532eb709",
+   "date": "2025-10-15",
+   "subject": "fix: improve CloudPath logfile to refresh",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_cloudpath_refresh_reads_appended_content",
+   "reason": null
+  },
+  {
+   "sha": "06fcaf4728102044b8f0a3ad32fe4ea5effd9fec",
+   "date": "2025-10-15",
+   "subject": "Improve mounted path detection with filesystem type checking (#1)",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_mounted_path_detection_uses_filesystem_type",
+   "reason": null
+  },
+  {
+   "sha": "8eb7998cc8835a19e893b2897e60f0477cae901f",
+   "date": "2025-10-01",
+   "subject": "fix: remove redundant flush call in PipenPoplogPlugin",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_polling_flushes_each_handler_stream_exactly_once",
+   "reason": null
+  },
+  {
+   "sha": "4fb5718edf70ff0b94beff991c8e947f9c3598fb",
+   "date": "2025-09-30",
+   "subject": "fix: flush the logger handlers if possible",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_clear_residues_uses_base_logger_effective_level",
+   "reason": null
+  },
+  {
+   "sha": "f2454ea98daeaf5ba260b4251283f99de5b2c7dc",
+   "date": "2025-09-30",
+   "subject": "style: fix linting issues in tests",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only"
+  },
+  {
+   "sha": "6b78cb5f85634aec9f318e9c22a86c57422a8cb6",
+   "date": "2025-09-02",
+   "subject": "fix: add residue clearing functionality in PipenPoplogPlugin",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_terminal_job_event_clears_and_emits_residue",
+   "reason": null
+  },
+  {
+   "sha": "89900e06d21130fe51bdaec5f568bd77b574e058",
+   "date": "2025-08-14",
+   "subject": "fix: initialize plugin options with defaults to avoid overriding arguments passed from configuration file or command line",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_on_init_setdefault_preserves_supplied_options",
+   "reason": null
+  },
+  {
+   "sha": "623bbb95f0f828f89416d29a2de5d9ae588f45c3",
+   "date": "2024-04-02",
+   "subject": "fix: count only the populated log messages",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_count_only_messages_at_or_above_effective_level",
+   "reason": null
+  },
+  {
+   "sha": "cc3bd004fce8b118112ed3bb93f3405f9a3846ad",
+   "date": "2024-04-02",
+   "subject": "fix: fix when job fails but not log file created yet",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_failed_job_missing_logfile_does_not_raise",
+   "reason": null
+  },
+  {
+   "sha": "371d9cd42c69977849cbb71b5f38d6d3c4cebd10",
+   "date": "2024-01-13",
+   "subject": "fix: make `poplog_max` work for total number of messages to be populated",
+   "module": "pipen_poplog.py",
+   "kind": "code",
+   "test": "tests/property/test_poplog_properties.py::test_poplog_max_emits_hit_message_once_and_stops",
+   "reason": null
+  },
+  {
+   "sha": "93f63e17fabeade825962eac34de3b93c591c71f",
+   "date": "2024-01-12",
+   "subject": "fix: change plugin name from log2file to poplog",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging metadata only - pyproject.toml plugin entry point rename, no runtime module change"
+  }
+ ]
+}
