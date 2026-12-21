@@ -1,0 +1,109 @@
+{
+ "repo": "pipen-poplog",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.05,
+  "tail": "............                                                             [100%]\n============================= slowest 5 durations ==============================\n0.04s call     tests/property/test_poplog_properties.py::test_on_init_setdefault_preserves_supplied_options\n0.04s call     tests/property/test_poplog_properties.py::test_count_only_messages_at_or_above_effective_level\n0.03s call     tests/property/test_poplog_properties.py::test_terminal_job_event_clears_and_emits_residue\n0.03s call     tests/property/test_poplog_properties.py::test_cloudpath_refresh_reads_appended_content\n0.03s call     tests/property/test_poplog_properties.py::test_polling_flushes_each_handler_stream_exactly_once\n12 passed in 0.44s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_none_logfile_populate_returns_empty",
+   "pre_fix_commit": "1dc559e93c6521c2d7fc880802c4ee77ce628d77",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.1,
+   "tail": "E   Failing test case: test_none_logfile_populate_returns_empty(\nE       # The test always failed when commented parts were varied together.\nE       max_value=0,  # or any other generated value\nE       hit_message='',  # or any other generated value\nE       residue=b'',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_poplog_properties.py::test_none_logfile_populate_returns_empty\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.65s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_flush_handlers_exposes_named_flush_method",
+   "pre_fix_commit": "a728a3fbffb77f7435bd95102bac8ec1536194a9",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.8,
+   "tail": "poplog.PipenPoplogPlugin object at 0x7215a28df6c0>, '_flush_handlers', None)\nE   Failing test case: test_flush_handlers_exposes_named_flush_method(\nE       # The test always failed when commented parts were varied together.\nE       n=1,  # or any other generated value\nE       name='_',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_poplog_properties.py::test_flush_handlers_exposes_named_flush_method\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.42s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_percent_escaping_in_logged_messages",
+   "pre_fix_commit": "24f35b921f6a0747bc23253e9db67c2c6c3f35ba",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "E     At index 0 diff: ('info', '%') != ('info', '%%')\nE     Use -v to get more diff\nE   Failing test case: test_percent_escaping_in_logged_messages(\nE       messages=['%'],\nE       mode='matched',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_poplog_properties.py::test_percent_escaping_in_logged_messages\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.31s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_cloudpath_refresh_reads_appended_content",
+   "pre_fix_commit": "632b89efc47c1db584de97c1e8b0e91e15700393",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-poplog/tests/property/test_poplog_properties.py:13: in <module>\n    import pipen_poplog as mod\npipen_poplog.py:11: in <module>\n    from yunpath import AnyPath, CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_poplog_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_mounted_path_detection_uses_filesystem_type",
+   "pre_fix_commit": "38e21eb2fd82ba55f4c669af7e5d35713abce663",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-poplog/tests/property/test_poplog_properties.py:13: in <module>\n    import pipen_poplog as mod\npipen_poplog.py:11: in <module>\n    from yunpath import AnyPath, CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_poplog_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_polling_flushes_each_handler_stream_exactly_once",
+   "pre_fix_commit": "a8f440d1ea0228f701eb5995fa0000526b96f55b",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-poplog/tests/property/test_poplog_properties.py:13: in <module>\n    import pipen_poplog as mod\npipen_poplog.py:10: in <module>\n    from yunpath import AnyPath, CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_poplog_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_clear_residues_uses_base_logger_effective_level",
+   "pre_fix_commit": "42c3bd324481cf1d27b1fda00b7a14d4eda15972",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-poplog/tests/property/test_poplog_properties.py:13: in <module>\n    import pipen_poplog as mod\npipen_poplog.py:10: in <module>\n    from yunpath import AnyPath, CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_poplog_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_terminal_job_event_clears_and_emits_residue",
+   "pre_fix_commit": "bef4ee0b96e57e3860dad72b8054667656930436",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-poplog/tests/property/test_poplog_properties.py:13: in <module>\n    import pipen_poplog as mod\npipen_poplog.py:10: in <module>\n    from yunpath import AnyPath, CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_poplog_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_on_init_setdefault_preserves_supplied_options",
+   "pre_fix_commit": "caca491dade61bf54a8f3d46d91e16b1346e7623",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-poplog/tests/property/test_poplog_properties.py:13: in <module>\n    import pipen_poplog as mod\npipen_poplog.py:7: in <module>\n    from yunpath import CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_poplog_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_count_only_messages_at_or_above_effective_level",
+   "pre_fix_commit": "07b117e7919ac14c66b81a70c57111f837447afe",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "o __dict__ for setting new attributes\nE   Failing test case: test_count_only_messages_at_or_above_effective_level(\nE       # The test always failed when commented parts were varied together.\nE       batch=[('junk', 'D', None)],  # or any other generated value\nE       threshold=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_poplog_properties.py::test_count_only_messages_at_or_above_effective_level\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.53s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_failed_job_missing_logfile_does_not_raise",
+   "pre_fix_commit": "8dc7d6ba4204ccc7c98c9bbbd91e422d306ec7e6",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "    if job.index not in proc.plugin_opts.poplog_jobs:\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'dict' object has no attribute 'poplog_jobs'\nE   Failing test case: test_failed_job_missing_logfile_does_not_raise(\nE       message='',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_poplog_properties.py::test_failed_job_missing_logfile_does_not_raise\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.41s"
+  },
+  {
+   "nodeid": "tests/property/test_poplog_properties.py::test_poplog_max_emits_hit_message_once_and_stops",
+   "pre_fix_commit": "6350b139442e34a52410b473acdc7b271c976f00",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       max_value=0,  # or any other generated value\nE       counter=0,  # or any other generated value\nE       lines=[],  # or any other generated value\nE       hit_message='',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_poplog_properties.py::test_poplog_max_emits_hit_message_once_and_stops\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.65s"
+  }
+ ],
+ "errors": []
+}
