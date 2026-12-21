@@ -22,6 +22,7 @@ poplog = "pipen_poplog:poplog_plugin"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6,<7",
     "pytest>=8.4.1,<9",
     "pytest-cov>=6.2.1,<7",
     "pytest-asyncio>=1,<2",
